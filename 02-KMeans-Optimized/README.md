@@ -1,24 +1,23 @@
-# Hybrid K-Means++: High-Performance Clustering with Python-C Extension
+# Hybrid K-Means++: Clustering with a Python-C Extension
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![C](https://img.shields.io/badge/C-ANSI%20C99-green)
 ![License](https://img.shields.io/badge/License-MIT%2B-orange)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
 
-## 🎯 Overview
+## Overview
 
-**Hybrid K-Means++** is a production-ready clustering library that combines Python's data handling elegance with C's computational power. This project implements the advanced K-Means++ initialization algorithm with significant performance improvements over naive k-means.
+**Hybrid K-Means++** is a clustering library that handles data in Python and runs the main loop in C. It uses the K-Means++ initialization algorithm to improve performance over naive k-means.
 
 ### Key Features
 
-- ✨ **Smart Initialization (K-Means++)**: Weighted probability-based centroid selection ($$P(x_l) = \frac{D(x_l)^2}{\sum D(x_m)^2}$$)
-- 🚀 **Hybrid Architecture**: Python orchestration + C computation (5-10x speedup)
-- 📊 **Elbow Method**: Automatic optimal cluster detection using perpendicular distance
-- 🔧 **Production-Ready**: Full error handling, memory safety, and validation
-- 📈 **High Performance**: Up to 7.6x faster than pure Python implementations
-- 🔐 **Type-Safe**: ANSI C99 compliance with strict compilation standards
+- **Smart Initialization (K-Means++)**: Weighted probability-based centroid selection ($$P(x_l) = \frac{D(x_l)^2}{\sum D(x_m)^2}$$)
+- **Hybrid Architecture**: Python orchestration + C computation (5-10x speedup)
+- **Elbow Method**: Automatic optimal cluster detection using perpendicular distance
+- **Error Handling**: Error handling, memory safety, and validation
+- **Performance**: Up to 7.6x faster than pure Python implementations
+- **Type-Safe**: ANSI C99 compliance with strict compilation standards
 
-## 🏗️ Architecture
+## Architecture
 
 ### Hybrid Computation Model
 
@@ -54,7 +53,7 @@
 
 **Result**: 40-60% faster than pure Python, only 5-10% overhead vs. pure C
 
-## 📐 Mathematical Foundation
+## Mathematical Foundation
 
 ### K-Means++ Initialization Algorithm
 
@@ -68,7 +67,7 @@ $$\boldsymbol{\mu}_1 \sim \text{Uniform}(X)$$
 2. For each subsequent centroid (i = 2 to K):
    - Compute distance to nearest existing centroid:
    $$D(x_j) = \min_i d(x_j, \boldsymbol{\mu}_i)$$
-   
+
    - Select next centroid with probability proportional to D(x)²:
    $$P(x_l) = \frac{D(x_l)^2}{\sum_{m=1}^{N} D(x_m)^2}$$
 
@@ -92,7 +91,7 @@ $$\max_k d(\boldsymbol{\mu}_k^{(t)}, \boldsymbol{\mu}_k^{(t+1)}) < \epsilon \qua
 
 OR maximum iterations reached (default: 300))
 
-## 📊 Performance Analysis
+## Performance Analysis
 
 ### Convergence Speed Comparison
 
@@ -102,7 +101,7 @@ Dataset: 300 points, 10D, K=5, ε=0.001
 v1 (Naive Init):    47 iterations
 v2 (K-Means++):     13 iterations
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Improvement:        3.6x fewer iterations ⚡
+Improvement:        3.6x fewer iterations
 ```
 
 ### Execution Time Benchmark
@@ -114,7 +113,7 @@ Improvement:        3.6x fewer iterations ⚡
 | 10000 points | 520ms | 68ms | **7.6x** |
 | 100k points | 5.2s | 420ms | **12x** |
 
-**Key Insight**: Speedup increases with dataset size because C code dominates computation in large loops.
+**Note**: Speedup increases with dataset size because C code dominates computation in large loops.
 
 ### Time Complexity
 
@@ -129,7 +128,7 @@ Improvement:        3.6x fewer iterations ⚡
 - O(K·d) for storing centroids
 - O(K) for cluster size tracking
 
-## 🖼️ Elbow Method Example
+## Elbow Method Example
 
 The Elbow Method helps determine the optimal number of clusters (K) by analyzing within-cluster variance (inertia) for different K values.
 
@@ -149,7 +148,7 @@ Uses **perpendicular distance method**:
 2. Calculate perpendicular distance from each point to this line
 3. Select K with maximum perpendicular distance as elbow point
 
-## 🚀 Installation & Build
+## Installation & Build
 
 ### Prerequisites
 
@@ -174,7 +173,7 @@ python3 setup.py build_ext --inplace
 make build
 
 # Verify installation
-python3 -c "import clustering_engine; print('✓ C extension loaded successfully')"
+python3 -c "import clustering_engine; print('C extension loaded successfully')"
 ```
 
 **Compilation Details:**
@@ -189,7 +188,7 @@ make clean
 python3 setup.py build_ext --inplace
 ```
 
-## 📝 Usage Guide
+## Usage Guide
 
 ### Python API (Recommended)
 
@@ -279,7 +278,7 @@ python3 src/algorithm.py 5 < data.csv  # Uses defaults
 
 **Output**: Final centroids in CSV format (4 decimal places)
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 v2-C-Extension-Optimized/
@@ -297,11 +296,11 @@ v2-C-Extension-Optimized/
 │
 └── ext/
     ├── clustering.h            # C header (function declarations)
-    ├── clustering.c            # Lloyd's algorithm (high-performance C)
+    ├── clustering.c            # Lloyd's algorithm (C)
     └── clustering_module.c     # Python C API binding
 ```
 
-## 🔧 Technical Details
+## Technical Details
 
 ### C Extension Module
 
@@ -344,7 +343,7 @@ gcc -ansi -Wall -Wextra -O2 -lm
 - `-O2`: Optimization level 2
 - `-lm`: Link math library (for sqrt)
 
-## ⚙️ Configuration
+## Configuration
 
 ### Default Parameters
 
@@ -368,7 +367,7 @@ centroids, labels = kmeans_plus_plus_clustering(
 )
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Basic Test
 
@@ -388,7 +387,7 @@ assert centroids.shape == (3, 5), "Centroid shape mismatch"
 assert len(labels) == 100, "Label count mismatch"
 assert len(np.unique(labels)) <= 3, "Too many clusters"
 
-print("✓ All tests passed!")
+print("All tests passed!")
 EOF
 ```
 
@@ -402,16 +401,16 @@ from src.algorithm import kmeans_plus_plus_clustering
 
 for n_samples in [100, 1000, 10000]:
     data = np.random.randn(n_samples, 10)
-    
+
     start = time.time()
     centroids, labels = kmeans_plus_plus_clustering(data, k=5)
     elapsed = time.time() - start
-    
+
     print(f"{n_samples} samples: {elapsed*1000:.1f}ms")
 EOF
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Issue: "ModuleNotFoundError: No module named 'clustering_engine'"
 
@@ -443,26 +442,26 @@ for batch in np.array_split(data, 10):
     process_batch(batch)
 ```
 
-## 📚 Documentation
+## Documentation
 
 - **Theory**: See [EVOLUTION.md](../EVOLUTION.md) for algorithmic details
 - **v1 Comparison**: See [v1-Basic-Implementation/README.md](../v1-Basic-Implementation/README.md)
 - **Source Code**: Extensively commented in `algorithm.py`, `clustering.c`, etc.
 
-## 🔐 Academic Integrity
+## Academic Integrity
 
 **IMPORTANT**: This code is for **portfolio and learning purposes only**.
 
-- ✅ DO: Use for learning, job interviews, personal projects
-- ❌ DO NOT: Copy for academic coursework
-- ❌ DO NOT: Submit as homework or assignments
+- DO: Use for learning and personal projects
+- DO NOT: Copy for academic coursework
+- DO NOT: Submit as homework or assignments
 
 See [LICENSE](../LICENSE) for full terms.
 
-## 📊 Skills Demonstrated
+## Topics Covered
 
 ### C Programming
-- Python C API expertise
+- Python C API
 - Memory-safe code with proper allocation/deallocation
 - Efficient pointer-based data structures
 - ANSI C99 compliance
@@ -479,22 +478,21 @@ See [LICENSE](../LICENSE) for full terms.
 
 ### Software Engineering
 - Hybrid system design
-- Production-ready code
-- Comprehensive error handling
+- Input validation
+- Error handling
 
-## 📞 Questions & Support
+## Questions & Support
 
 For issues or questions:
 1. Check [EVOLUTION.md](../EVOLUTION.md) for algorithm explanation
 2. Review inline comments in source code
 3. Check [v1-Basic-Implementation/README.md](../v1-Basic-Implementation/README.md) for algorithm fundamentals
 
-## 📄 License
+## License
 
 MIT License with Academic Integrity Clause - See [LICENSE](../LICENSE)
 
 ---
 
-**Status**: ✅ Production Ready  
 **Performance**: 5-10x faster than pure Python  
 **Last Updated**: March 2026

@@ -2,11 +2,11 @@
 
 ## Overview
 
-This is the **foundational implementation** of Lloyd's k-means clustering algorithm in both C and Python. It demonstrates the core algorithm without advanced optimizations.
+This is the **basic implementation** of Lloyd's k-means clustering algorithm in both C and Python. It shows the core algorithm without advanced optimizations.
 
 ### Core Algorithm: Lloyd's K-Means
 
-Lloyd's algorithm is a simple yet effective clustering method that iteratively:
+Lloyd's algorithm is a simple clustering method that iteratively:
 1. Assigns each point to the nearest centroid
 2. Updates centroids as the mean of assigned points
 3. Repeats until convergence
@@ -111,11 +111,11 @@ python3 lloyd_clustering.py 3 300 < test_data.csv
 ## Error Handling
 
 Both implementations validate:
-- ✓ K must be an integer > 1
-- ✓ K must be < N (number of datapoints)
-- ✓ max_iterations must be an integer in range [2, 999]
-- ✓ Input data must be numeric CSV format
-- ✓ All datapoints must have the same dimensionality
+- K must be an integer > 1
+- K must be < N (number of datapoints)
+- max_iterations must be an integer in range [2, 999]
+- Input data must be numeric CSV format
+- All datapoints must have the same dimensionality
 
 ## Time Complexity
 
@@ -129,14 +129,14 @@ Both implementations validate:
 
 ## Key Learnings from v1
 
-This basic implementation teaches:
-- ✅ Core clustering algorithm logic
-- ✅ Euclidean distance calculation
-- ✅ ANSI C compliance and strict compilation
-- ✅ Python equivalent implementations
-- ✅ Input/output handling
-- ✅ Memory management in C
-- ✅ Convergence criteria implementation
+This basic implementation covers:
+- Core clustering algorithm logic
+- Euclidean distance calculation
+- ANSI C compliance and strict compilation
+- Python equivalent implementations
+- Input/output handling
+- Memory management in C
+- Convergence criteria implementation
 
 ## Limitations
 
@@ -151,10 +151,5 @@ See the parent directory for **v2-C-Extension-Optimized** which improves upon v1
 - K-Means++ smart initialization (3-5x faster convergence)
 - Python-C hybrid architecture (5x performance boost)
 - Elbow method for automatic K selection
-- Professional library design
-- Production-ready features
-
----
-
-**Status**: Learning Foundation ✓  
-**Next**: Advanced Optimization 📈
+- Library structure
+- Error handling and validation

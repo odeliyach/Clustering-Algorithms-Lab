@@ -1,25 +1,24 @@
-# SymNMF: Advanced Spectral Clustering & Matrix Factorization with C Extensions
+# SymNMF: Spectral Clustering and Matrix Factorization with C Extensions
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![C](https://img.shields.io/badge/C-ANSI%20C99-green)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
 
-## 🎯 Overview
+## Overview
 
-**SymNMF (Symmetric Non-negative Matrix Factorization)** is an advanced clustering algorithm that discovers latent structure in data through spectral methods. This implementation combines Python's flexibility with C's performance for industrial-strength clustering on graph and network data.
+**SymNMF (Symmetric Non-negative Matrix Factorization)** is a clustering algorithm that finds structure in data through spectral methods. This implementation has a Python interface and does the matrix work in C. It is aimed at graph and network data.
 
 ### Key Features
 
-- 🧮 **Spectral Clustering**: Uses similarity matrix for powerful data clustering
-- ⚡ **C-Accelerated**: Core matrix operations in optimized C
-- 📊 **Interpretable Results**: Factor matrix H reveals soft cluster memberships
-- 🔗 **Graph-Ready**: Ideal for network, social, and relational data
-- 📈 **Comparative Analysis**: Built-in comparison with K-Means++
-- 🔐 **Production-Ready**: Full error handling and memory safety
+- **Spectral Clustering**: Clusters data using a similarity matrix
+- **C-Accelerated**: Core matrix operations in optimized C
+- **Interpretable Results**: Factor matrix H reveals soft cluster memberships
+- **Graph-Ready**: Ideal for network, social, and relational data
+- **Comparative Analysis**: Built-in comparison with K-Means++
+- **Error Handling**: Error handling and memory safety
 
 ---
 
-## 🔬 Mathematical Foundation
+## Mathematical Foundation
 
 ### Problem Statement
 
@@ -68,7 +67,7 @@ Step 4: SymNMF Factorization
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 03-SymNMF-Advanced/
@@ -130,7 +129,7 @@ Compiles C extension for Python integration.
 
 ---
 
-## 🚀 Installation & Build
+## Installation & Build
 
 ### Prerequisites
 
@@ -148,12 +147,12 @@ make build
 python3 setup.py build_ext --inplace
 
 # Verify
-python3 -c "import symnmfmodule; print('✓ Extension loaded')"
+python3 -c "import symnmfmodule; print('Extension loaded')"
 ```
 
 ---
 
-## 📝 Usage
+## Usage
 
 ### Basic Clustering
 
@@ -204,7 +203,7 @@ python3 src/analysis.py 5 data.csv
 
 ---
 
-## 📊 Performance & Characteristics
+## Performance & Characteristics
 
 ### Time Complexity
 
@@ -223,44 +222,44 @@ python3 src/analysis.py 5 data.csv
 ```
 Dataset Size    Time        Memory      Status
 ─────────────────────────────────────────────
-100 pts         8ms         0.8MB       ✓
-1000 pts        180ms       42MB        ✓
-10000 pts       2.1s        410MB       ✓
-100k pts        >100s       41GB        ✗ (not practical)
+100 pts         8ms         0.8MB       ok
+1000 pts        180ms       42MB        ok
+10000 pts       2.1s        410MB       ok
+100k pts        >100s       41GB        no (not practical)
 ```
 
 **Limitation**: O(N²) memory makes SymNMF impractical for N > 50,000
 
 ---
 
-## 🎯 When to Use SymNMF
+## When to Use SymNMF
 
 ### Use SymNMF if:
 
-✅ **Graph/Network Data**
+**Graph/Network Data**
 - Social networks, collaboration graphs, protein interactions
 
-✅ **Need Interpretable Factors**
+**Need Interpretable Factors**
 - Soft cluster membership (not just binary assignment)
 - Each column of H = cluster membership strength
 
-✅ **Non-negative Data**
+**Non-negative Data**
 - Bag-of-words documents, gene expression, counts
 
-✅ **Can Afford Computation**
+**Can Afford Computation**
 - 2-3 second runtime is acceptable
 - Dataset < 50,000 points
 
 ### Don't Use SymNMF if:
 
-❌ **Need Speed** → Use K-Means++
-❌ **Very Large Data** (>100k points) → Use K-Means++
-❌ **Negative Values** in data → Use K-Means
-❌ **Real-time Clustering** → Use K-Means++
+**Need Speed** → Use K-Means++
+**Very Large Data** (>100k points) → Use K-Means++
+**Negative Values** in data → Use K-Means
+**Real-time Clustering** → Use K-Means++
 
 ---
 
-## 🔗 Comparison with K-Means++
+## Comparison with K-Means++
 
 | Aspect | K-Means++ | SymNMF |
 |--------|-----------|--------|
@@ -273,7 +272,7 @@ Dataset Size    Time        Memory      Status
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Issue: "ModuleNotFoundError: No module named 'symnmfmodule'"
 
@@ -287,23 +286,23 @@ python3 -c "import symnmfmodule"
 ### Issue: "Memory error on large datasets"
 
 **Solution**: SymNMF needs O(N²) memory
-- 10,000 points = 410MB ✓
-- 100,000 points = 41GB ✗
+- 10,000 points = 410MB, fits
+- 100,000 points = 41GB, too large
 
 Use K-Means++ for large datasets.
 
 ---
 
-## 🔐 Academic Integrity
+## Academic Integrity
 
 **IMPORTANT**: This code is for portfolio purposes only.
 
-- ✅ **DO**: Use for learning and interviews
-- ❌ **DO NOT**: Copy for academic assignments
+- **DO**: Use for learning
+- **DO NOT**: Copy for academic assignments
 
 ---
 
-## 📚 References
+## References
 
 ### Key Concepts
 - Frobenius Norm: L2 norm for matrices
@@ -313,6 +312,6 @@ Use K-Means++ for large datasets.
 
 ---
 
-**Status**: ✅ Production Ready
+
 
 **Last Updated**: March 2026

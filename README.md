@@ -2,7 +2,7 @@
 
 # Clustering Algorithms Repository
 
-Comprehensive exploration of three clustering algorithms (Lloyd's K-Means, K-Means++, SymNMF) from foundations to advanced techniques. 5.5x performance optimization, hybrid Python-C architecture, and comparative analysis.
+Exploration of three clustering algorithms (Lloyd's K-Means, K-Means++, SymNMF) from foundations to advanced techniques. 5.5x performance optimization, hybrid Python-C architecture, and comparative analysis.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Complete-BAFFC9?logo=checkmarx&logoColor=white">
@@ -24,11 +24,11 @@ This repository contains three implementations exploring clustering algorithms a
 - **02-KMeans-Optimized**: Reduced convergence time by 3.6× (47 → 13 iterations) as measured by iteration count on 1 000-point synthetic datasets, by implementing K-Means++ weighted-probability initialization with a Python-C hybrid architecture
 - **03-SymNMF-Advanced**: Improved clustering quality by 14% (Silhouette 0.42 → 0.48) as measured on graph-structured benchmarks, by implementing Symmetric Non-negative Matrix Factorization in C with a CPython C-API bridge
 
-Each stage builds on the previous, demonstrating algorithm fundamentals, optimization techniques, and when to use advanced approaches.
+Each stage builds on the previous, covering algorithm fundamentals, optimization techniques, and when to use advanced approaches.
 
 ---
 
-## 📚 Project Structure
+## Project Structure
 
 ```
 Clustering-Algorithms-Lab/
@@ -87,7 +87,7 @@ Clustering-Algorithms-Lab/
 
 ---
 
-## 🎓 Learning Progression
+## Learning Progression
 
 ### Phase 1: Foundations (01-KMeans-Basic)
 - Lloyd's algorithm from scratch
@@ -107,7 +107,7 @@ Clustering-Algorithms-Lab/
 
 ---
 
-## 📊 Key Metrics
+## Key Metrics
 
 - **K-Means++ Speedup**: 5.5x faster than naive
 - **Convergence**: 3.6x fewer iterations (47 → 13)
@@ -116,7 +116,7 @@ Clustering-Algorithms-Lab/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### K-Means Basic
 ```bash
@@ -139,7 +139,7 @@ python3 src/symnmf.py 5 symnmf data.csv
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Run the full test suite with [pytest](https://docs.pytest.org/):
 
@@ -150,7 +150,7 @@ pytest tests/ -v
 
 ---
 
-## 🐳 Docker
+## Docker
 
 Build and run all tests inside a container:
 
@@ -161,7 +161,7 @@ docker run --rm clustering-lab
 
 ---
 
-## ⚙️ CI/CD
+## CI/CD
 
 Every push and pull request triggers a GitHub Actions workflow that:
 
@@ -172,27 +172,25 @@ See [`.github/workflows/ci.yml`](.github/workflows/ci.yml) for details.
 
 ---
 
-## 📖 Documentation
+## Documentation
 
 - **01-KMeans-Basic/README.md**: Algorithm fundamentals
 - **02-KMeans-Optimized/README.md**: Optimization & hybrid architecture
 - **03-SymNMF-Advanced/README.md**: Spectral clustering details
-- **ANALYSIS.md**: Deep comparative analysis
+- **ANALYSIS.md**: Comparative analysis
 
 ---
 
-## 📊 Repository Stats
+## Repository Stats
 
 - **Total Code**: 2000+ lines (Python + C)
 - **Implementations**: 3 distinct algorithms
 - **Languages**: Python, C, Makefile
-- **Documentation**: Comprehensive READMEs + analysis
+- **Documentation**: READMEs + analysis
 - **Benchmarks**: Comparative performance data
 
 ---
 
-**Happy clustering! 🎉**
----
 
 <div align="center">
 
